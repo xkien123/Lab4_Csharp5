@@ -1,0 +1,35 @@
+﻿@model IEnumerable<ProductModel>
+
+<h2>Danh sách sản phẩm</h2>
+@if (User.IsInRole("Admin") || User.HasClaim(c => c.Type == "CreateProduct"))
+{
+    <a class="btn btn-primary" asp-controller="Products" asp-action="CreateProduct">Thêm sản phẩm</a>
+}
+
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Tên sản phẩm</th>
+            <th>Giá</th>
+            <th>Hình ảnh</th>
+            <th>Người tạo</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Price.ToString("N0") VND</td>
+                <td>
+                    <img src="@item.HinhAnh" alt="Ảnh sản phẩm" style="width:100px; height:auto;" />
+                </td>
+                <td>@item.CreatedBy</td>
+                <td>
+                    <a class="btn btn-info" asp-controller="Products" asp-action="Details" asp-route-id="@item.Id">Xem chi tiết</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
